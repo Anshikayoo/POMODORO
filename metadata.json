@@ -1,0 +1,6 @@
+{
+  "name": "FocusNest",
+  "description": "An aesthetic offline-first Pomodoro study sanctuary with customizable themes, ambient soundscapes, Do Not Disturb mode, planner, and real-time study rooms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

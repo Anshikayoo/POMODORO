@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Offline-bundled UI & Timer fonts */
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/quicksand/400.css";
+@import "@fontsource/quicksand/600.css";
+@import "@fontsource/quicksand/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/600.css";
+@import "@fontsource/jetbrains-mono/700.css";
+@import "@fontsource/fraunces/400.css";
+@import "@fontsource/fraunces/600.css";
+@import "@fontsource/fraunces/700.css";
+@import "@fontsource/caveat/400.css";
+@import "@fontsource/caveat/700.css";
+@import "@fontsource/bricolage-grotesque/400.css";
+@import "@fontsource/bricolage-grotesque/600.css";
+@import "@fontsource/bricolage-grotesque/700.css";
+@import "@fontsource/press-start-2p/400.css";
+@import "@fontsource/outfit/300.css";
+@import "@fontsource/outfit/400.css";
+@import "@fontsource/outfit/600.css";
+@import "@fontsource/outfit/700.css";
+
+/* Multi-script offline fonts (Devanagari, Bengali, Gujarati, Tamil, Telugu, Kannada, Malayalam, Gurmukhi, Arabic/Urdu, CJK, Cyrillic) */
+@import "@fontsource/noto-sans/400.css";
+@import "@fontsource/noto-sans/600.css";
+@import "@fontsource/noto-sans-devanagari/400.css";
+@import "@fontsource/noto-sans-devanagari/600.css";
+@import "@fontsource/noto-sans-bengali/400.css";
+@import "@fontsource/noto-sans-gujarati/400.css";
+@import "@fontsource/noto-sans-tamil/400.css";
+@import "@fontsource/noto-sans-telugu/400.css";
+@import "@fontsource/noto-sans-kannada/400.css";
+@import "@fontsource/noto-sans-malayalam/400.css";
+@import "@fontsource/noto-sans-gurmukhi/400.css";
+@import "@fontsource/noto-sans-arabic/400.css";
+@import "@fontsource/noto-sans-arabic/600.css";
+@import "@fontsource/noto-sans-jp/400.css";
+@import "@fontsource/noto-sans-kr/400.css";
+@import "@fontsource/noto-sans-sc/400.css";
+
+:root {
+  --fn-accent: #f59e0b;
+  --fn-accent-fg: #0f172a;
+  --fn-bg-tint: #0f172a;
+  --fn-card-bg: rgba(255, 255, 255, 0.84);
+  --fn-card-text: #0f172a;
+  --fn-card-muted: #475569;
+  --fn-btn-bg: #f59e0b;
+  --fn-btn-fg: #0f172a;
+  --fn-timer-color: #0f172a;
+  --fn-border: rgba(15, 23, 42, 0.12);
+  --fn-ui-font: "Plus Jakarta Sans", "Noto Sans", system-ui, -apple-system, sans-serif;
+  --fn-script-font: "Noto Sans", sans-serif;
+  --fn-timer-font: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.dark {
+  --fn-card-bg: rgba(15, 23, 42, 0.76);
+  --fn-card-text: #f8fafc;
+  --fn-card-muted: #cbd5e1;
+  --fn-timer-color: #f8fafc;
+  --fn-border: rgba(248, 250, 252, 0.16);
+}
+
+html, body {
+  font-family: var(--fn-ui-font), var(--fn-script-font);
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-timer {
+  font-family: var(--fn-timer-font), "JetBrains Mono", var(--fn-script-font), monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion accessibility override */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes breatheCircle {
+  0%, 100% { transform: scale(0.75); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+.animate-breathe {
+  animation: breatheCircle 8s ease-in-out infinite;
+}
+
+@keyframes cheerRise {
+  0% { transform: translateY(16px) scale(0.7); opacity: 0; }
+  20% { transform: translateY(0px) scale(1.15); opacity: 1; }
+  80% { transform: translateY(-28px) scale(1); opacity: 1; }
+  100% { transform: translateY(-44px) scale(0.9); opacity: 0; }
+}
+
+.animate-cheer {
+  animation: cheerRise 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
